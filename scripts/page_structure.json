@@ -1,0 +1,71 @@
+{
+  "ids": [
+    "mobile-search",
+    "nav-tools-menu",
+    "desktop-search",
+    "company-info",
+    "top",
+    "top-ratios",
+    "quick-ratio-search",
+    "chart",
+    "chart-menu",
+    "company-chart-days",
+    "company-chart-metrics",
+    "company-chart-metrics-more-active",
+    "metrics-dropdown",
+    "chart-label-left",
+    "chart-area",
+    "chart-info",
+    "chart-crosshair",
+    "chart-tooltip",
+    "chart-tooltip-meta",
+    "chart-tooltip-title",
+    "chart-tooltip-info",
+    "canvas-chart-holder",
+    "chart-label-right",
+    "chart-legend",
+    "analysis",
+    "peers",
+    "benchmarks",
+    "peers-table-placeholder",
+    "search-peer-comparison",
+    "quarters",
+    "profit-loss",
+    "balance-sheet",
+    "cash-flow",
+    "ratios",
+    "insights",
+    "yearly-insights",
+    "quarterly-insights",
+    "monthly-insights",
+    "shareholding",
+    "quarterly-shp",
+    "yearly-shp",
+    "documents",
+    "company-announcements-tab",
+    "large-footer"
+  ],
+  "top_ratios_selectors": [
+    {
+      "sel": "#top-ratios",
+      "count": 1
+    },
+    {
+      "sel": ".company-ratios",
+      "count": 1
+    },
+    {
+      "sel": ".company-info",
+      "count": 1
+    },
+    {
+      "sel": ".company-header",
+      "count": 0
+    }
+  ],
+  "#top-ratios": "Market Cap\n₹\n2,399\nCr.\nCurrent Price\n₹\n196\nHigh / Low\n₹\n335\n/\n163\nStock P/E\n16.8\nBook Value\n₹\n107\nDividend Yield\n0.26\n%\nROCE\n12.9\n%\nROE\n11.4\n%\nFace Value\n₹\n1.00",
+  ".company-ratios": "Market Cap\n₹\n2,399\nCr.\nCurrent Price\n₹\n196\nHigh / Low\n₹\n335\n/\n163\nStock P/E\n16.8\nBook Value\n₹\n107\nDividend Yield\n0.26\n%\nROCE\n12.9\n%\nROE\n11.4\n%\nFace Value\n₹\n1.00\nAdd ratio to table\nEdit ratios",
+  ".company-info": "About\nGreenpanel Industries Limited is engaged in the manufacturing of plywood, medium density fibre boards (MDF) and allied products.\n[1]\nKey Points\nMarket Position\n[1]\n27% market share in the organized MDF segment.\nIt is the only company in the Medium Density Fibreboard (MDF) category to be included among Ecolabelled products.\n[2]\nRead More\nWebsite\nBSE\nNSE\nMarket Cap\n₹\n2,399\nCr.\nCurrent Price\n₹\n196\nHigh / Low\n₹\n335\n/\n163\nStock P/E\n16.8\nBook Value\n₹\n107\nDividend Yield\n0.26\n%\nROCE\n12.9\n%\nROE\n11.",
+  "h1": "Greenpanel Industries Ltd",
+  "links": []
+}

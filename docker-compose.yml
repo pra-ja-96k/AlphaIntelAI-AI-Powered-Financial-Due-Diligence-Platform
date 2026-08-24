@@ -1,0 +1,184 @@
+x-airflow-common: &airflow-common
+  build:
+    context: .
+    dockerfile: backend/Dockerfile.airflow
+  env_file:
+    - .env
+  environment:
+    &airflow-common-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://duediligence:duediligence_secret@postgres:5432/airflow
+    AIRFLOW__CORE__FERNET_KEY: ''
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
+    AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+    AIRFLOW__WEBSERVER__EXPOSE_CONFIG: 'true'
+    DATABASE_URL: postgresql+psycopg2://duediligence:duediligence_secret@postgres:5432/duediligence
+    RAW_DATA_DIR: /opt/airflow/data/raw
+    QDRANT_URL: http://qdrant:6333
+    NEO4J_URI: bolt://neo4j:7687
+    NEO4J_USER: neo4j
+    NEO4J_PASSWORD: duediligence_graph
+    GROQ_BASE_URL: https://api.groq.com/openai/v1
+    GROQ_LLM_MODEL: llama-3.3-70b-versatile
+    PYTHONPATH: /app/backend:/opt/airflow/dags
+  volumes:
+    - ./airflow/dags:/opt/airflow/dags
+    - ./airflow/logs:/opt/airflow/logs
+    - ./backend:/app/backend
+    - ./data:/opt/airflow/data
+  user: "${AIRFLOW_UID:-50000}:0"
+  depends_on:
+    postgres:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: duediligence
+      POSTGRES_PASSWORD: duediligence_secret
+      POSTGRES_DB: duediligence
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/scraper/db/init.sql:/docker-entrypoint-initdb.d/02-init-app.sql
+      - ./backend/scraper/db/init-airflow-db.sql:/docker-entrypoint-initdb.d/01-init-airflow-db.sql
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U duediligence -d duediligence"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.5
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  neo4j:
+    image: neo4j:5.26-community
+    environment:
+      NEO4J_AUTH: neo4j/duediligence_graph
+      NEO4J_PLUGINS: '["apoc"]'
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4j_data:/data
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile.api
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg2://duediligence:duediligence_secret@postgres:5432/duediligence
+      QDRANT_URL: http://qdrant:6333
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: duediligence_graph
+      NEO4J_BROWSER_URL: http://localhost:7474/browser/
+      QDRANT_DASHBOARD_URL: http://localhost:6333/dashboard
+      GROQ_BASE_URL: https://api.groq.com/openai/v1
+      GROQ_LLM_MODEL: llama-3.3-70b-versatile
+      RAW_DATA_DIR: /app/data/raw
+      REPORTS_DIR: /app/data/reports
+      CORS_ORIGINS: http://localhost:5173,http://localhost:3000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app/backend
+      - ./data:/app/data
+    depends_on:
+      - postgres
+      - qdrant
+      - neo4j
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  telegram-bot:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile.api
+    env_file:
+      - .env
+    environment:
+      TELEGRAM_API_BASE: http://api:8000
+    command: ["python", "-m", "app.telegram_bot"]
+    volumes:
+      - ./backend:/app/backend
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_URL: ""
+      VITE_PROXY_TARGET: http://api:8000
+    depends_on:
+      - api
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
+  airflow-init:
+    <<: *airflow-common
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - |
+        airflow db migrate
+        airflow users create \
+          --username admin \
+          --password admin \
+          --firstname Admin \
+          --lastname User \
+          --role Admin \
+          --email admin@example.com || true
+        cd /app/backend && alembic upgrade head
+    environment:
+      <<: *airflow-common-env
+    restart: "no"
+
+  airflow-webserver:
+    <<: *airflow-common
+    command: webserver
+    ports:
+      - "8080:8080"
+    restart: always
+
+  airflow-scheduler:
+    <<: *airflow-common
+    command: scheduler
+    restart: always
+
+  scraper:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg2://duediligence:duediligence_secret@postgres:5432/duediligence
+      RAW_DATA_DIR: /app/data/raw
+    volumes:
+      - ./backend:/app/backend
+      - ./data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    profiles:
+      - manual
+
+volumes:
+  postgres_data:
+  qdrant_data:
+  neo4j_data:

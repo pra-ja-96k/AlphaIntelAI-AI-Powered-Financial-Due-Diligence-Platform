@@ -1,0 +1,125 @@
+{
+  "symbol": "GREENPANEL",
+  "name": "Greenpanel Industries Ltd",
+  "screener_id": 1274706,
+  "ratio_count": 9,
+  "ratios_sample": {
+    "Market Cap": "₹ 2,399 Cr.",
+    "Current Price": "₹ 196",
+    "High / Low": "₹ 335 / 163",
+    "Stock P/E": "16.8"
+  },
+  "financial_sections": {
+    "quarters": {
+      "periods": [
+        "Mar 2021",
+        "Jun 2021",
+        "Sep 2021",
+        "Dec 2021"
+      ],
+      "row_count": 12
+    },
+    "profit-loss": {
+      "periods": [
+        "Mar 2018",
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021"
+      ],
+      "row_count": 12
+    },
+    "balance-sheet": {
+      "periods": [
+        "Mar 2018",
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021"
+      ],
+      "row_count": 10
+    },
+    "cash-flow": {
+      "periods": [
+        "Mar 2018",
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021"
+      ],
+      "row_count": 6
+    },
+    "ratios": {
+      "periods": [
+        "Mar 2018",
+        "Mar 2019",
+        "Mar 2020",
+        "Mar 2021"
+      ],
+      "row_count": 6
+    },
+    "shareholding": {
+      "periods": [
+        "Jun 2023",
+        "Sep 2023",
+        "Dec 2023",
+        "Mar 2024"
+      ],
+      "row_count": 6
+    }
+  },
+  "documents_count": 45,
+  "documents_sample": [
+    {
+      "doc_type": "announcement",
+      "title": "Closure of Trading Window",
+      "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=cb213b60-f39d-48a9-a74c-84935e5c72d8.pdf",
+      "meta": "2d",
+      "financial_year": null,
+      "source": "bse"
+    },
+    {
+      "doc_type": "announcement",
+      "title": "Announcement under Regulation 30 (LODR)-Newspaper Publication",
+      "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=5fae6c47-bba4-433d-84b6-871b38b55c66.pdf",
+      "meta": "18 Jun - Greenpanel Industries Limited submitted the newspaper publication dated June 17, 2026",
+      "financial_year": null,
+      "source": "bse"
+    },
+    {
+      "doc_type": "announcement",
+      "title": "Announcement under Regulation 30 (LODR)-Analyst / Investor Meet - Intimation",
+      "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=41b0a91c-20af-49f1-af06-d32f5908b53a.pdf",
+      "meta": "8 Jun - Greenpanel Industries Limited informeds about the investor/analyst visit of Tirupati Plant on June 11, 2026",
+      "financial_year": null,
+      "source": "bse"
+    }
+  ],
+  "universe_sample": [
+    {
+      "symbol": "RELIANCE",
+      "name": "Reliance Industries",
+      "cmp": "1318.10",
+      "pe": "22.91",
+      "market_cap_cr": "1783723.44",
+      "dividend_yield": "0.46",
+      "screener_url": "/company/RELIANCE/consolidated/"
+    },
+    {
+      "symbol": "HDFCBANK",
+      "name": "HDFC Bank",
+      "cmp": "796.30",
+      "pe": "16.13",
+      "market_cap_cr": "1226366.46",
+      "dividend_yield": "1.63",
+      "screener_url": "/company/HDFCBANK/consolidated/"
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "name": "Bharti Airtel",
+      "cmp": "1850.70",
+      "pe": "39.27",
+      "market_cap_cr": "1127683.22",
+      "dividend_yield": "0.86",
+      "screener_url": "/company/BHARTIARTL/consolidated/"
+    }
+  ],
+  "price_points": 246
+}

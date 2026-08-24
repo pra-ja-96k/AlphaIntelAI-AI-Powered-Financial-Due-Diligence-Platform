@@ -1,0 +1,63 @@
+# AWS production overlay — use with:
+#   docker compose -f docker-compose.yml -f docker-compose.aws.yml up -d --build
+#
+# Requires .env with DATABASE_URL (RDS), S3_*, GROQ_API_KEY, etc.
+# Postgres service is NOT started — RDS is used instead.
+
+services:
+  postgres:
+    profiles: ["local-only"]
+
+  api:
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      STORAGE_BACKEND: s3
+      S3_BUCKET: ${S3_BUCKET}
+      S3_REGION: ${S3_REGION:-ap-south-1}
+      S3_PREFIX: ${S3_PREFIX:-duediligence}
+      CORS_ORIGINS: ${CORS_ORIGINS}
+    volumes:
+      - ./backend:/app/backend
+      - app_data:/app/data
+    restart: unless-stopped
+
+  telegram-bot:
+    environment:
+      TELEGRAM_API_BASE: http://api:8000
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+    restart: unless-stopped
+
+  frontend:
+    profiles: ["local-dev"]
+
+  frontend-prod:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.prod
+      args:
+        VITE_API_URL: ""
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  qdrant:
+    restart: unless-stopped
+
+  neo4j:
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-duediligence_graph}
+    restart: unless-stopped
+
+  airflow-init:
+    profiles: ["airflow"]
+
+  airflow-webserver:
+    profiles: ["airflow"]
+
+  airflow-scheduler:
+    profiles: ["airflow"]
+
+volumes:
+  app_data:

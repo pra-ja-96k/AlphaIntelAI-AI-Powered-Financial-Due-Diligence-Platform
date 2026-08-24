@@ -1,0 +1,17 @@
+# Copy to terraform.tfvars and fill in (never commit terraform.tfvars)
+aws_region         = "ap-south-1"
+project_name       = "alphaintelai"
+environment        = "prod"
+key_pair_name      = "your-ec2-keypair-name"
+ssh_allowed_cidr   = "YOUR_PUBLIC_IP/32"
+# Free-tier: use t3.micro (or t2.micro). Paid account can use t3.large / t3.xlarge.
+ec2_instance_type  = "t3.micro"
+
+groq_api_key       = "gsk_xxxxxxxx"
+telegram_bot_token = ""  # optional
+
+# Optional: auto-clone on EC2 first boot
+github_repo_url = ""
+
+# Optional: https://your-domain.com for CORS
+app_domain = ""
